@@ -1,6 +1,7 @@
 import { supabase } from "../lib/supabase.js";
 import express from "express";
 import { requireAuth } from "../middleware/requireAuth.js";
+import { addSignedUrlsToUploadedTracks } from "../services/signedTrackUrlService.js";
 
 const router = express.Router();
 
@@ -10,6 +11,7 @@ router.get("/tracks", requireAuth, async (req, res) => {
     .select(
       `
             id,
+            source,
             title,
             artists,
             album,
@@ -28,42 +30,7 @@ router.get("/tracks", requireAuth, async (req, res) => {
   }
 
   try {
-    const tracksWithAudioUrls = await Promise.all(
-      tracks.map(async (track) => {
-        const { data: signedUrlData, error: signedUrlError } =
-          await supabase.storage
-            .from("audio-files")
-            .createSignedUrl(track.audio_path, 60 * 60);
-
-        if (signedUrlError) {
-          throw signedUrlError;
-        }
-
-        let coverArtUrl = null;
-
-        if (track.cover_art_url) {
-          const { data: coverArtData, error: coverArtError } =
-            await supabase.storage
-              .from("cover-art")
-              .createSignedUrl(track.cover_art_url, 60 * 60);
-
-          if (coverArtError) {
-            console.error(
-              `Could not create cover-art URL for ${track.id}:`,
-              coverArtError
-            );
-          } else {
-            coverArtUrl = coverArtData.signedUrl;
-          }
-        }
-
-        return {
-          ...track,
-          audioUrl: signedUrlData.signedUrl,
-          coverArtUrl,
-        };
-      })
-    );
+    const tracksWithAudioUrls = await addSignedUrlsToUploadedTracks(tracks);
 
     res.json(tracksWithAudioUrls);
   } catch (signedUrlError) {
