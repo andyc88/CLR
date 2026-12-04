@@ -1,7 +1,10 @@
 import { supabase } from "../lib/supabase.js";
+import {
+  addSignedUrlsToUploadedTrack,
+  addSignedUrlsToUploadedTracks
+} from "./signedTrackUrlService.js";
 
-const AUDIO_BUCKET = "audio-files";
-const COVER_ART_BUCKET = "cover-art";
+export { addSignedUrlsToUploadedTrack };
 
 export async function searchCatalog(query, userId) {
   // These queries are separate so uploaded tracks cannot accidentally
@@ -22,8 +25,8 @@ export async function searchCatalog(query, userId) {
     catalogTracks = apiTracks;
   }
 
-  const uploadedTracksWithUrls = await Promise.all(
-    uploadedTracks.map(addSignedUrlsToUploadedTrack)
+  const uploadedTracksWithUrls = await addSignedUrlsToUploadedTracks(
+    uploadedTracks
   );
 
   return [...uploadedTracksWithUrls, ...catalogTracks];
@@ -139,51 +142,6 @@ async function searchUserUploads(query, userId) {
   }
 
   return tracks;
-}
-
-/** TODO: Move addSignedUrlsToUploadedTrack into its own
- * area for modularity.
- */
-
-// Adds a signed url for obtaining coverArtUrl and audioUrl
-export async function addSignedUrlsToUploadedTrack(track) {
-  const { data: audioData, error: audioError } = await supabase.storage
-    .from(AUDIO_BUCKET)
-    .createSignedUrl(track.audio_path, 60 * 60);
-
-  if (audioError) {
-    console.error(`Could not create audio URL for ${track.id}:`, audioError);
-    throw audioError;
-  }
-
-  let coverArtUrl = null;
-
-  if (track.cover_art_url) {
-    const { data: coverArtData, error: coverArtError } = await supabase.storage
-      .from(COVER_ART_BUCKET)
-      .createSignedUrl(track.cover_art_url, 60 * 60);
-
-    if (coverArtError) {
-      console.error(
-        `Could not create cover-art URL for ${track.id}:`,
-        coverArtError
-      );
-    } else {
-      coverArtUrl = coverArtData.signedUrl;
-    }
-  }
-
-  return {
-    id: track.id,
-    source: track.source,
-    recordingMbid: null,
-    title: track.title,
-    artist: track.artists,
-    album: track.album,
-    genre: track.genre,
-    audioUrl: audioData.signedUrl,
-    coverArtUrl,
-  };
 }
 
 async function saveTracksToDatabase(tracks) {

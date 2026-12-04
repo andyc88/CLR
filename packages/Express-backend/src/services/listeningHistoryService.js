@@ -1,5 +1,5 @@
 import { supabase } from "../lib/supabase.js";
-import { addSignedUrlsToUploadedTrack } from "./musicCatalogService.js";
+import { addSignedUrlsToUploadedTracks } from "./signedTrackUrlService.js";
 
 export async function getListeningHistory(userId, limit = 50) {
   const { data, error } = await supabase
@@ -25,26 +25,25 @@ export async function getListeningHistory(userId, limit = 50) {
     .limit(limit);
 
   if (error) {
-    throw new Error(
-      `Could not load listening history: ${error.message}`
-    );
+    throw new Error(`Could not load listening history: ${error.message}`);
   }
 
-  return Promise.all(
-    (data ?? [])
-      .filter((historyItem) => historyItem.tracks)
-      .map(async (historyItem) => {
-        const playableTrack =
-          await addSignedUrlsToUploadedTrack(
-            historyItem.tracks
-          );
-
-        return {
-          ...playableTrack,
-
-          historyId: historyItem.history_id,
-          playedAt: historyItem.played_at
-        };
-      })
+  // History stores play events, so a single uploaded track may occur many
+  // times. Sign each distinct file once and reuse its URL for every event.
+  const historyItems = (data ?? []).filter(
+    (historyItem) =>
+      historyItem.tracks?.source === "upload" &&
+      historyItem.tracks.audio_path
   );
+  const tracksWithUrls = await addSignedUrlsToUploadedTracks(
+    historyItems.map((historyItem) => historyItem.tracks)
+  );
+
+  return historyItems
+    .map((historyItem, index) => ({
+      ...tracksWithUrls[index],
+      historyId: historyItem.history_id,
+      playedAt: historyItem.played_at
+    }))
+    .filter((track) => track.audioUrl);
 }
