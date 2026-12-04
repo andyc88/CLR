@@ -20,6 +20,7 @@ import Collections from "./components/Collections";
 import Socials from "./components/Socials";
 import NowPlaying from "./components/NowPlaying";
 import NowPlayingPanel from "./components/NowPlayingPanel";
+import ListeningHistory from "./components/ListeningHistory";
 import "./styles/TopNav.css";
 
 import { createShuffleOrder } from "./utils/playback";
@@ -29,6 +30,7 @@ const TOP_NAV_ITEMS = [
   { label: "Playlists", screen: SCREENS.PLAYLISTS },
   { label: "Player", screen: SCREENS.PLAYER },
   { label: "Now Playing", screen: SCREENS.NOW_PLAYING },
+  { label: "History", screen: SCREENS.HISTORY }
 ];
 
 function App() {
@@ -223,10 +225,17 @@ function App() {
         {currentScreen === SCREENS.GENRES && <Genres />}
         {currentScreen === SCREENS.FAVORITES && <Favorites />}
         {currentScreen === SCREENS.TASTE_PROFILE && <TasteProfile />}
-        {currentScreen === SCREENS.COLLECTIONS && <Collections />}
+        {currentScreen === SCREENS.COLLECTIONS && <Collections onStartQueue={startQueue} />}
         {currentScreen === SCREENS.SOCIALS && <Socials />}
         {currentScreen === SCREENS.NOW_PLAYING && (
           <NowPlaying currentSong={currentSong} upNext={upNext} />
+        )}
+
+        {currentScreen === SCREENS.HISTORY && (
+          <ListeningHistory
+            onTrackClick={startQueue}
+            user={session?.user}
+          />
         )}
 
         {currentScreen === SCREENS.PLAYER && (
@@ -255,6 +264,7 @@ function App() {
           queue={queue}
           modes={modes}
           controls={controls}
+          user={session?.user}
         />
       )}
 
