@@ -1,0 +1,136 @@
+/* Pill input + button, matching the top nav buttons */
+.playlist-create {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.playlist-create input {
+    width: min(100%, 320px);
+    padding: 8px 18px;
+
+    border: 1px solid var(--nav-outline, var(--border));
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-h);
+
+    font-family: "SF Pro Display", Arial, sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.playlist-create input::placeholder {
+    color: var(--text);
+}
+
+.playlist-create input:hover {
+    border-color: var(--text-h);
+}
+
+.playlist-create input:focus {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+}
+
+.playlist-create button {
+    padding: 8px 18px;
+
+    border: 1px solid var(--nav-outline, var(--border));
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-h);
+
+    font-family: "SF Pro Display", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.playlist-create button:hover {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+    color: var(--accent);
+}
+
+/* Fills left to right, then wraps to the next row */
+.playlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 24px;
+    margin-top: 20px;
+}
+
+.playlist-card {
+    position: relative;
+}
+
+.playlist-open {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding: 0;
+
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.playlist-cover {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+    background: var(--code-bg);
+    color: var(--text);
+    transition: transform 0.15s ease;
+}
+
+.playlist-open:hover .playlist-cover {
+    transform: scale(1.03);
+}
+
+.playlist-name {
+    width: 100%;
+    color: var(--text-h);
+    font-size: 15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Delete button shows in the cover's corner on hover */
+.playlist-delete {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    padding: 6px;
+
+    border: none;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--text-h);
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.playlist-card:hover .playlist-delete {
+    opacity: 1;
+}
+
+.playlist-delete:hover {
+    color: #e5484d;
+}
