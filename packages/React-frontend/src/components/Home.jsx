@@ -13,6 +13,7 @@ function Home({ session, onStartQueue }) {
   const [trackMessage, setTrackMessage] = useState("");
   const [rotations, setRotations] = useState({});
   const [sharing, setSharing] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   //Fetching the Username from personal.users.username
   useEffect(() => {
@@ -34,6 +35,8 @@ function Home({ session, onStartQueue }) {
         setTracks(userTracks);
       } catch (error) {
         setTrackMessage(error.message);
+      } finally {
+        setIsLoading(false);
       }
     }
 
@@ -48,64 +51,66 @@ function Home({ session, onStartQueue }) {
       <section>
         <h3>Your Music</h3>
 
-        {tracks.length === 0 && (
+        {isLoading ? (
+          <p>Loading tracks...</p>
+        ) : tracks.length === 0 ? (
           <p>You have not uploaded any tracks yet.</p>
-        )}
-
-        <section className="track-grid">
-          {tracks.map((track, index) => (
-            // Share sits beside the card because buttons can't nest
-            <div className="track-card-wrapper" key={track.id}>
-              <motion.button
-                className="track-card"
-                type="button"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                  rotateY: rotations[track.id] || 0,
-                }}
-                transition={{
-                  type: "spring",
-                  stiffness: 100,
-                  damping: 15,
-                }}
-                whileHover={{
-                  y: -10,
-                  scale: 1.04,
-                  rotateY: 360,
-                }}
-                whileTap={{
-                  scale: 0.95,
-                  y: 4,
-                  transition: {
+        ) : (
+          <section className="track-grid">
+            {tracks.map((track, index) => (
+              // Share sits beside the card because buttons can't nest
+              <div
+                className="track-card-wrapper"
+                key={track.id}>
+                <motion.button
+                  className="track-card"
+                  type="button"
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    rotateY: rotations[track.id] || 0
+                  }}
+                  transition={{
                     type: "spring",
-                    duration: 0.1,
-                    bounce: 0,
-                  },
-                }}
-                onClick={() => onStartQueue(tracks, index)}
-              >
-                <img
-                  src={track.coverArtUrl}
-                  alt={`${track.title} cover art`}
-                  className="user-track-cover"
-                />
-                <p>{track.title}</p>
-                <p>{track.artists}</p>
-              </motion.button>
+                    stiffness: 100,
+                    damping: 15
+                  }}
+                  whileHover={{
+                    y: -10,
+                    scale: 1.04,
+                    rotateY: 360
+                  }}
+                  whileTap={{
+                    scale: 0.95,
+                    y: 4,
+                    transition: {
+                      type: "spring",
+                      duration: 0.1,
+                      bounce: 0
+                    }
+                  }}
+                  onClick={() => onStartQueue(tracks, index)}>
+                  <img
+                    src={track.coverArtUrl}
+                    alt={`${track.title} cover art`}
+                    className="user-track-cover"
+                  />
+                  <p>{track.title}</p>
+                  <p>{track.artists}</p>
+                </motion.button>
 
-              <button
-                className="track-share"
-                type="button"
-                title="Share with a friend"
-                onClick={() => setSharing(track)}
-              >
-                <ShareNetworkIcon size={16} />
-              </button>
-            </div>
-          ))}
-        </section>
+                <button
+                  className="track-share"
+                  type="button"
+                  title="Share with a friend"
+                  onClick={() => setSharing(track)}>
+                  <ShareNetworkIcon size={16} />
+                </button>
+              </div>
+            ))}
+          </section>
+        )}
 
         {trackMessage && <p>{trackMessage}</p>}
       </section>
@@ -115,7 +120,8 @@ function Home({ session, onStartQueue }) {
           session={session}
           track={sharing}
           onClose={(shared) => {
-            if (shared) setTrackMessage(`Shared "${sharing.title}".`);
+            if (shared)
+              setTrackMessage(`Shared "${sharing.title}".`);
             setSharing(null);
           }}
         />

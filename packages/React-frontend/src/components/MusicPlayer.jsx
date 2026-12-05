@@ -21,36 +21,6 @@ function MusicPlayer({
   const currentTrackIndex = playOrder[playPosition];
   const currentSong = currentQueue[currentTrackIndex];
 
-  // useEffect(() => {
-  //     setCurrentTime(0);
-  //     setIsPlaying(false);
-  // }, [selectedSong]);
-
-  // function togglePlay() {
-  //     if (!audioRef.current || !selectedSong) return;
-
-  //     if (audioRef.current.paused) {
-  //         audioRef.current.play();
-  //     } else {
-  //         audioRef.current.pause();
-  //     }
-  // }
-
-  // function handlePlay() {
-  //     if (selectedSong) {
-  //         console.log(`Playing ${selectedSong.title}`);
-  //     }
-  // }
-
-  // function seekSong(event) {
-  //     const newTime = Number(event.target.value);
-
-  //     if (!audioRef.current) return;
-
-  //     audioRef.current.currentTime = newTime;
-  //     setCurrentTime(newTime);
-  // }
-
   function loadSavedTracks() {}
 
   return (
