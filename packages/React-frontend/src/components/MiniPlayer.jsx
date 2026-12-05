@@ -1,9 +1,12 @@
 import { motion } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import { recordHistory } from "../lib/recordHistory.js";
+
 import MusicControls from "./MusicControls";
 
-function MiniPlayer({ queue, modes, controls }) {
+function MiniPlayer({ queue, modes, controls, user }) {
   const audioRef = useRef(null);
+  const hasRecordedCurrentTrack = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -26,6 +29,13 @@ function MiniPlayer({ queue, modes, controls }) {
   const currentTrackIndex = playOrder[playPosition];
   const currentSong = currentQueue[currentTrackIndex];
 
+  // This useEffect funciton call resets the boolean of the current
+  // track that tracks whether or not a track has been recorded
+  // into the user's listening history.
+  useEffect(() => {
+    hasRecordedCurrentTrack.current = false;
+  }, [currentSong?.id]);
+
   useEffect(() => {
     if (!currentSong || !audioRef.current) return;
 
@@ -35,6 +45,31 @@ function MiniPlayer({ queue, modes, controls }) {
       .play()
       .then(() => setIsPlaying(true))
       .catch(() => setIsPlaying(false));
+  }, [currentSong]);
+
+  useEffect(() => {
+    if (!("mediaSession" in navigator) || !currentSong) return;
+
+    const coverArtUrl =
+      currentSong.coverArtUrl ?? currentSong.cover_art_url;
+
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: currentSong.title ?? "Unknown title",
+      artist:
+        currentSong.artist ??
+        currentSong.artists ??
+        "Unknown artist",
+      album: "AuxShare",
+      artwork: coverArtUrl
+        ? [
+            {
+              src: coverArtUrl,
+              sizes: "512x512",
+              type: "image/jpeg"
+            }
+          ]
+        : []
+    });
   }, [currentSong]);
 
   function togglePlay() {
@@ -108,6 +143,36 @@ function MiniPlayer({ queue, modes, controls }) {
     toggleRepeat();
   }
 
+  // handleTimeUpdate handles recording tracks to the history based
+  // on how much a user has listened so far
+  async function handleTimeUpdate() {
+  if (!audioRef.current || !currentSong) return;
+
+  const playbackTime = audioRef.current.currentTime;
+  setCurrentTime(playbackTime);
+
+  if (
+    playbackTime < 30 ||
+    hasRecordedCurrentTrack.current ||
+    !user?.id
+  ) {
+    return;
+  }
+
+  hasRecordedCurrentTrack.current = true;
+
+  try {
+    await recordHistory(user.id, currentSong.id);
+  } catch (error) {
+    console.error(
+      "Could not record listening history:",
+      error
+    );
+
+    hasRecordedCurrentTrack.current = false;
+  }
+}
+
   function onEnded() {
     if (!audioRef.current || !currentSong) return;
     nextTrack();
@@ -123,9 +188,7 @@ function MiniPlayer({ queue, modes, controls }) {
             onPlay={() => setIsPlaying(true)}
             onPause={() => setIsPlaying(false)}
             onEnded={() => onEnded()}
-            onTimeUpdate={() =>
-              setCurrentTime(audioRef.current.currentTime)
-            }
+            onTimeUpdate={handleTimeUpdate}
             onLoadedMetadata={() =>
               setDuration(audioRef.current.duration)
             }

@@ -3,10 +3,16 @@ import "../styles/NowPlaying.css";
 
 // Album cover for a song, or a placeholder until songs have a coverUrl
 export function SongCover({ song, size }) {
+  const coverArtUrl =
+    song?.coverArtUrl ??
+    song?.cover_art_url ??
+    song?.coverUrl ??
+    null;
+
   return (
     <div className="song-cover" style={{ width: size, height: size }}>
-      {song?.coverUrl ? (
-        <img src={song.coverUrl} alt={song.title} />
+      {coverArtUrl ? (
+        <img src={coverArtUrl} alt={song?.title ?? "Album cover"} />
       ) : (
         <MusicNoteIcon size={size / 2.5} />
       )}
