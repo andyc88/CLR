@@ -7,6 +7,7 @@ import MusicControls from "./MusicControls";
 function MiniPlayer({ queue, modes, controls, user }) {
   const audioRef = useRef(null);
   const hasRecordedCurrentTrack = useRef(false);
+  const playerContainerRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -179,7 +180,7 @@ function MiniPlayer({ queue, modes, controls, user }) {
   }
 
   return (
-    <main className="player">
+    <main className="player" ref={playerContainerRef}>
       {currentSong && (
         <>
           <audio
