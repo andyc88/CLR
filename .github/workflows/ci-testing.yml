@@ -1,0 +1,58 @@
+name: CI Testing
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main, development]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            packages/React-frontend/package-lock.json
+            packages/Express-backend/package-lock.json
+
+      # Root holds the shared Prettier (and the ESLint used by the backend)
+      - name: Install root tooling
+        run: npm ci
+
+      - name: Install frontend dependencies
+        run: npm ci
+        working-directory: packages/React-frontend
+
+      - name: Install backend dependencies
+        run: npm ci
+        working-directory: packages/Express-backend
+
+      - name: Lint backend (ESLint + Prettier)
+        run: npm run lint
+        working-directory: packages/Express-backend
+
+      - name: Lint frontend (ESLint + Prettier)
+        if: ${{ !cancelled() }}
+        run: npm run lint
+        working-directory: packages/React-frontend
+
+      - name: Test frontend
+        if: ${{ !cancelled() }}
+        run: npm test
+        working-directory: packages/React-frontend
+
+      - name: Build frontend
+        if: ${{ !cancelled() }}
+        run: npm run build
+        working-directory: packages/React-frontend
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
