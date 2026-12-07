@@ -32,6 +32,10 @@ app.get("/api/health", (req, res) => {
     res.json({ message: "Backend is running" });
 });
 
+app.get("/", (req, res) => {
+  res.json({ message: "AuxShare backend is running" });
+});
+
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Backend running on port ${PORT}`);
 });
