@@ -1,0 +1,49 @@
+# Pre-existing unformatted files, pending a scheduled one-shot
+# Prettier format pass (deferred to avoid merge conflicts with open
+# branches). These are NOT exempt by design: once a file is formatted,
+# remove it from this list. New files must pass prettier --check.
+
+.github/workflows/playwright.yml
+eslint.config.js
+index.html
+playwright.config.js
+README.md
+src/components/ListeningHistory.jsx
+src/components/MiniPlayer.jsx
+src/components/MusicControls.jsx
+src/components/MusicPlayer.jsx
+src/components/PlaylistDetail.jsx
+src/components/Playlists.jsx
+src/components/ProfileMenu.jsx
+src/components/QueueList.jsx
+src/components/Search.jsx
+src/components/Sidebar.jsx
+src/components/SignUp.jsx
+src/components/UploadProgress.jsx
+src/constants/screens.js
+src/index.css
+src/lib/fileuploading.js
+src/lib/recordHistory.js
+src/main.jsx
+src/styles/Auth.css
+src/styles/Collections.css
+src/styles/fonts.css
+src/styles/Home.css
+src/styles/MusicControls.css
+src/styles/MusicPlayer.css
+src/styles/NowPlaying.css
+src/styles/Playlists.css
+src/styles/ProfileMenu.css
+src/styles/Search.css
+src/styles/Sidebar.css
+src/styles/SignUp.css
+src/styles/TopNav.css
+src/styles/UploadProgress.css
+src/utils/playback.js
+src/utils/playback.test.js
+tests/auth.spec.js
+tests/catalog.system.spec.js
+tests/helpers/apiAuth.js
+tests/helpers/environment.js
+tests/home.spec.js
+vite.config.js

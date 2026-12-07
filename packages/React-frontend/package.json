@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "test": "vitest run",
+    "test": "vitest run --dir src",
     "build": "vite build",
-    "lint": "eslint .",
+    "lint": "eslint . && prettier --check .",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -4,6 +4,7 @@
   "description": "",
   "main": "eslint.config.js",
   "scripts": {
+    "lint": "eslint . && prettier --check .",
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "node --watch src/server.js",
     "start": "node src/server.js"

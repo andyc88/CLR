@@ -1,0 +1,20 @@
+# Pre-existing unformatted files, pending a scheduled one-shot
+# Prettier format pass (deferred to avoid merge conflicts with open
+# branches). These are NOT exempt by design: once a file is formatted,
+# remove it from this list. New files must pass prettier --check.
+
+eslint.config.js
+src/api/library.js
+src/lib/backend.js
+src/lib/supabase.js
+src/middleware/requireAuth.js
+src/routes/catalogRoutes.js
+src/routes/collections.js
+src/routes/libraryRoutes.js
+src/routes/listeningHistoryRoutes.js
+src/server.js
+src/services/collectionsService.js
+src/services/listeningHistoryService.js
+src/services/musicCatalogService.js
+src/services/recommendationService.js
+src/services/signedTrackUrlService.js
