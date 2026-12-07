@@ -1,13 +1,13 @@
 
 import express from "express";
 import { getListeningHistory } from "../services/listeningHistoryService.js";
+import { requireAuth } from "../middleware/requireAuth.js";
 
 const router = express.Router();
 
-router.get("/tracks", async (req, res) => {
+router.get("/tracks", requireAuth, async (req, res) => {
     try {
-        const userId = req.query.userId;
-        const history = await getListeningHistory(userId);
+        const history = await getListeningHistory(req.user.id);
 
         res.json(history);
     } catch (error) {
