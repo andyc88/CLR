@@ -1,8 +1,13 @@
 import { API_BASE_URL } from "./api.js";
 
-export async function fetchListeningHistory(userId) {
+export async function fetchListeningHistory(accessToken) {
   const response = await fetch(
-    `${API_BASE_URL}/api/listening-history/tracks?userId=${encodeURIComponent(userId)}`,
+    `${API_BASE_URL}/api/listening-history/tracks`,
+    {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+    }
   );
 
   if (!response.ok) {

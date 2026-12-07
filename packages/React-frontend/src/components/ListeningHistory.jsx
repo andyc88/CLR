@@ -1,19 +1,19 @@
 import { useState, useEffect } from "react";
 import { fetchListeningHistory } from "../lib/listeningHistoryApi.js";
 
-function ListeningHistory({ onTrackClick, user }) {
+function ListeningHistory({ onTrackClick, session }) {
     const [history, setHistory] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState("");
 
     useEffect(() => {
         loadListeningHistory();
-    }, []);
+    }, [session]);
 
     async function loadListeningHistory() {
         try {
             setIsLoading(true);
-            const historyItems = await fetchListeningHistory(user.id);
+            const historyItems = await fetchListeningHistory(session.access_token);
             setHistory(historyItems);
         } catch (error) {
             setError("Could not load listening history.");

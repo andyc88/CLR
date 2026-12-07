@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "test": "vitest run --dir src",
+    "start": "vite",
     "build": "vite build",
     "lint": "eslint . && prettier --check .",
     "preview": "vite preview"

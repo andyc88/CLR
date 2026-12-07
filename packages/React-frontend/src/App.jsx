@@ -278,7 +278,7 @@ function App() {
         {currentScreen === SCREENS.HISTORY && (
           <ListeningHistory
             onTrackClick={startQueue}
-            user={session?.user}
+            session={session}
           />
         )}
 
