@@ -1,4 +1,4 @@
-import { getUserTracks } from "../../../Express-backend/src/api/library";
+import { getUserTracks } from "../lib/libraryApi.js";
 import { supabase } from "../lib/supabase";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";

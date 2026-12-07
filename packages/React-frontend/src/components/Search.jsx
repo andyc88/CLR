@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "../styles/Search.css";
+import { API_BASE_URL } from "../lib/api.js";
 
 function Search({ session, onStartQueue }) {
   const [searchText, setSearchText] = useState("");
@@ -21,7 +22,7 @@ function Search({ session, onStartQueue }) {
       setSearchError("");
 
       const response = await fetch(
-        `/api/catalog/search?q=${encodeURIComponent(query)}`,
+        `${API_BASE_URL}/api/catalog/search?q=${encodeURIComponent(query)}`,
         {
           headers: {
             Authorization: `Bearer ${session.access_token}`,
@@ -34,16 +35,6 @@ function Search({ session, onStartQueue }) {
       }
 
       const data = await response.json();
-
-      console.table(
-        data.tracks.map((track) => ({
-          id: track.id,
-          recordingMbid: track.recordingMbid,
-          title: track.title,
-          artist: track.artist,
-          coverArtUrl: track.coverArtUrl,
-        }))
-      );
 
       setTracks(data.tracks);
     } catch (error) {

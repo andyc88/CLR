@@ -7,6 +7,7 @@ import {
 } from "@phosphor-icons/react";
 import { supabase } from "../lib/supabase.js";
 import "../styles/Collections.css";
+import { API_BASE_URL } from "../lib/api.js";
 
 const MAP_SLOTS = [
   { x: 3, y: 15, w: 29, h: 27, tone: "amber", shape: "one" },
@@ -83,11 +84,14 @@ function Collections({ onStartQueue }) {
       } = await supabase.auth.getSession();
       if (!session) return;
 
-      const response = await fetch("/api/collections", {
-        headers: {
-          Authorization: `Bearer ${session.access_token}`
+      const response = await fetch(
+        `${API_BASE_URL}/api/collections`,
+        {
+          headers: {
+            Authorization: `Bearer ${session.access_token}`
+          }
         }
-      });
+      );
 
       if (!response.ok)
         throw new Error("Could not load collections.");

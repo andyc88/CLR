@@ -1,9 +1,8 @@
+import { API_BASE_URL } from "./api.js";
+
 export async function fetchListeningHistory(userId) {
   const response = await fetch(
-    `/api/listening-history/tracks?userId=${encodeURIComponent(userId)}`,
-    {
-      credentials: "include"
-    }
+    `${API_BASE_URL}/api/listening-history/tracks?userId=${encodeURIComponent(userId)}`,
   );
 
   if (!response.ok) {
