@@ -5,8 +5,8 @@ export async function fetchListeningHistory(accessToken) {
     `${API_BASE_URL}/api/listening-history/tracks`,
     {
       headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
+        Authorization: `Bearer ${accessToken}`
+      }
     }
   );
 
