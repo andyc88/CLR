@@ -4,8 +4,6 @@
 # remove it from this list. New files must pass prettier --check.
 
 eslint.config.js
-src/api/library.js
-src/lib/backend.js
 src/lib/supabase.js
 src/middleware/requireAuth.js
 src/routes/catalogRoutes.js
@@ -16,5 +14,4 @@ src/server.js
 src/services/collectionsService.js
 src/services/listeningHistoryService.js
 src/services/musicCatalogService.js
-src/services/recommendationService.js
 src/services/signedTrackUrlService.js
