@@ -11,7 +11,7 @@ function Home({ session, onStartQueue }) {
   const [username, setUsername] = useState("");
   const [tracks, setTracks] = useState([]);
   const [trackMessage, setTrackMessage] = useState("");
-  const [rotations, setRotations] = useState({});
+  const [rotations] = useState({});
   const [sharing, setSharing] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 

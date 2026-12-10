@@ -18,9 +18,10 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
     rules: {
-      // TECH DEBT: downgraded from error to warn so CI can pass without
-      // changing application code. Existing violations still need fixing.
-      'no-unused-vars': 'warn',
+      'no-unused-vars': 'error',
+      // react-hooks/immutability is kept at "warn": ListeningHistory.jsx calls
+      // loadListeningHistory in a useEffect before it's declared, which captures a
+      // stale closure. Fixing it is an application change we're tracking separately.
       'react-hooks/immutability': 'warn',
     },
   },

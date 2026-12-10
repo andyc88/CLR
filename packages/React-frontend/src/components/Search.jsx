@@ -68,7 +68,7 @@ function Search({ session, onStartQueue }) {
         {searchError && <p>{searchError}</p>}
 
         <ul>
-          {tracks.map((track, index) => (
+          {tracks.map((track) => (
             <li key={track.id ?? track.recordingMbid}>
               <button 
                 className="search-result-card"

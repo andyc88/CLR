@@ -16,9 +16,6 @@ import Playlists from "./components/Playlists";
 import Sidebar from "./components/Sidebar";
 import ProfileMenu from "./components/ProfileMenu";
 import Search from "./components/Search";
-import Genres from "./components/Genres";
-import Favorites from "./components/Favorites";
-import TasteProfile from "./components/TasteProfile";
 import Collections from "./components/Collections";
 import Socials from "./components/Socials";
 import NowPlaying from "./components/NowPlaying";
@@ -55,8 +52,6 @@ function App() {
   const [isRepeating, setIsRepeating] = useState(false);
 
   const [session, setSession] = useState(null);
-  const [savedTracks, setSavedTracks] = useState([]);
-  const [signedIn, setSignedIn] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [uploadProgress, setUploadProgress] = useState(null); // { done, total } while uploading
   const [panelMode, setPanelMode] = useState("open"); // right column: "open" | "mini" | "hidden"
@@ -117,10 +112,6 @@ function App() {
     );
 
     setUploadProgress(null);
-    setSavedTracks((currentTracks) => [
-      ...uploaded,
-      ...currentTracks
-    ]);
 
     if (failed.length > 0) {
       console.log(failed);
@@ -258,11 +249,6 @@ function App() {
         )}
         {currentScreen === SCREENS.SEARCH && (
           <Search session={session} onStartQueue={startQueue} />
-        )}
-        {currentScreen === SCREENS.GENRES && <Genres />}
-        {currentScreen === SCREENS.FAVORITES && <Favorites />}
-        {currentScreen === SCREENS.TASTE_PROFILE && (
-          <TasteProfile />
         )}
         {currentScreen === SCREENS.COLLECTIONS && (
           <Collections onStartQueue={startQueue} />

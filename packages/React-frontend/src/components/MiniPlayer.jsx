@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { recordHistory } from "../lib/recordHistory.js";
 

@@ -8,9 +8,6 @@ export const SCREENS = Object.freeze({
   PLAYER: "player",
   NOW_PLAYING: "now-playing",
   SEARCH: "search",
-  GENRES: "genres",
-  FAVORITES: "favorites",
-  TASTE_PROFILE: "taste-profile",
   COLLECTIONS: "collections",
   SOCIALS: "socials",
   HISTORY: "history"
