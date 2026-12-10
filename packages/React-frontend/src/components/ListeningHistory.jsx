@@ -15,7 +15,7 @@ function ListeningHistory({ onTrackClick, session }) {
             setIsLoading(true);
             const historyItems = await fetchListeningHistory(session.access_token);
             setHistory(historyItems);
-        } catch (error) {
+        } catch {
             setError("Could not load listening history.");
         } finally {
             setIsLoading(false);

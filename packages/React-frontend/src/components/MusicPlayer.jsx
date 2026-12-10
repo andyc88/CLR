@@ -1,6 +1,4 @@
-import { motion } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
-import MusicControls from "./MusicControls";
+import { useRef } from "react";
 import UploadProgress from "./UploadProgress";
 import "../styles/MusicPlayer.css";
 
@@ -14,14 +12,9 @@ function MusicPlayer({
   signedIn
 }) {
   const audioRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
 
   const currentTrackIndex = playOrder[playPosition];
   const currentSong = currentQueue[currentTrackIndex];
-
-  function loadSavedTracks() {}
 
   return (
     <main className="player">
@@ -32,14 +25,6 @@ function MusicPlayer({
           <audio
             ref={audioRef}
             src={currentSong.audioUrl}
-            onPlay={() => setIsPlaying(true)}
-            onPause={() => setIsPlaying(false)}
-            onTimeUpdate={() =>
-              setCurrentTime(audioRef.current.currentTime)
-            }
-            onLoadedMetadata={() =>
-              setDuration(audioRef.current.duration)
-            }
           />
 
           <div>{savedTracks}</div>
@@ -67,14 +52,6 @@ function MusicPlayer({
           <p>No song selected yet.</p>
         </>
       )}
-
-      {/* <MusicControls
-                isPlaying={isPlaying}
-                currentTime={currentTime}
-                duration={duration}
-                onTogglePlay={togglePlay}
-                onSeek={seekSong}
-            /> */}
     </main>
   );
 }

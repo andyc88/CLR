@@ -1,9 +1,6 @@
 import {
   HouseIcon,
   MagnifyingGlassIcon,
-  MusicNotesIcon,
-  HeartIcon,
-  ChartBarIcon,
   StackIcon,
   UsersThreeIcon,
   SidebarSimpleIcon,
@@ -16,9 +13,6 @@ import "../styles/Sidebar.css";
 const NAV_ITEMS = [
   { label: "Home", icon: HouseIcon, screen: SCREENS.HOME },
   { label: "Search", icon: MagnifyingGlassIcon, screen: SCREENS.SEARCH },
-  { label: "Genres", icon: MusicNotesIcon, screen: SCREENS.GENRES },
-  { label: "Favorites", icon: HeartIcon, screen: SCREENS.FAVORITES },
-  { label: "Taste Profile", icon: ChartBarIcon, screen: SCREENS.TASTE_PROFILE },
   { label: "Collections", icon: StackIcon, screen: SCREENS.COLLECTIONS },
   { label: "Socials", icon: UsersThreeIcon, screen: SCREENS.SOCIALS },
 ];
